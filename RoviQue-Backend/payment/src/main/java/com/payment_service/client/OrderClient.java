@@ -1,0 +1,16 @@
+package com.payment_service.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+
+@FeignClient(name="order-service", url = "http://localhost:8084")
+/**
+ * Declarative HTTP client contract used to communicate with the OrderClient dependency.
+ */
+public interface OrderClient {
+    @PutMapping("/api/v1/order/{orderId}")
+    // Updates the targeted resource with the requested state.
+    public boolean updateOrderStatus(@PathVariable long orderId);
+}
